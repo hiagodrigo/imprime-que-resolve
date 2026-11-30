@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36" width="32" height="36" role="img" aria-label="Cubo">
+  <path d="M16 1 L31 9.5 L16 18 L1 9.5 Z" fill="#ffbe55"/>
+  <path d="M1 9.5 L16 18 L16 35 L1 26.5 Z" fill="#f9a21a"/>
+  <path d="M31 9.5 L16 18 L16 35 L31 26.5 Z" fill="#c97f0d"/>
+</svg>
