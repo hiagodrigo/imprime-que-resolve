@@ -138,7 +138,7 @@ function prepararArquivo() {
 }
 
 const EXTENSOES = ["stl", "3mf", "obj"];
-const TAMANHO_MAXIMO = 50 * 1024 * 1024;
+const TAMANHO_MAXIMO = 100 * 1024 * 1024;
 
 function receberArquivo(arquivo) {
   const extensao = (arquivo.name.split(".").pop() || "").toLowerCase();
@@ -149,7 +149,7 @@ function receberArquivo(arquivo) {
   }
 
   if (arquivo.size > TAMANHO_MAXIMO) {
-    mostrarAviso("O arquivo passa de 50 MB. Para peças desse tamanho, chame no WhatsApp.", true);
+    mostrarAviso("O arquivo passa de 100 MB. Para peças desse tamanho, chame no WhatsApp.", true);
     return;
   }
 
@@ -235,7 +235,7 @@ function aoReceberDoWorker(evento) {
   try {
     let m = dados;
     if (dados.tipo === "3mf") {
-      const malha = parse3MF(dados.xml);
+      const malha = parse3MF(dados.modelos);
       m = metricas(malha.vertices, malha.indices);
       validarMetricas(m);
     }

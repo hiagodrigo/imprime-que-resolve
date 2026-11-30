@@ -27,18 +27,34 @@ self.onmessage = (evento) => {
     }
 
     if (extensao === "3mf") {
-      const zip = unzipSync(new Uint8Array(buffer));
-      const chaves = Object.keys(zip);
-      const chave =
-        chaves.find((k) => /^3D\/.*\.model$/i.test(k)) ||
-        chaves.find((k) => /\.model$/i.test(k));
+      /*
+       * Abre só os arquivos .model. Texturas, prévias e G-code costumam ser a
+       * maior parte de um 3MF de fatiador e não servem para o cálculo.
+       */
+      const zip = unzipSync(new Uint8Array(buffer), {
+        filter: (arquivo) => /\.model$/i.test(arquivo.name),
+      });
 
-      if (!chave) {
+      const chaves = Object.keys(zip);
+      if (!chaves.length) {
         throw new Error("O 3MF não tem um modelo dentro.");
       }
 
-      const xml = new TextDecoder().decode(zip[chave]);
-      self.postMessage({ ok: true, tipo: "3mf", xml });
+      let total = 0;
+      for (const chave of chaves) total += zip[chave].length;
+      if (total > 200 * 1024 * 1024) {
+        throw new Error(
+          "A geometria deste 3MF é grande demais para o navegador. Exporte a peça em STL.",
+        );
+      }
+
+      const decodificador = new TextDecoder();
+      const modelos = chaves.map((caminho) => ({
+        caminho,
+        xml: decodificador.decode(zip[caminho]),
+      }));
+
+      self.postMessage({ ok: true, tipo: "3mf", modelos });
       return;
     }
 
