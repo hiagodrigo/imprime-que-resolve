@@ -2,10 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Imprime que Resolve | Impressão 3D em Brasília</title>
   <meta name="description" content="Peça quebrada, brinde com a sua marca, miniatura ou topo de bolo. A gente modela e imprime em 3D, em Brasília. Orçamento na hora e pronto em 2 dias úteis.">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#08090a">
   <link rel="canonical" href="https://hiagodrigo.github.io/imprime-que-resolve/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icone-32.png">
@@ -17,277 +17,474 @@
   <meta property="og:site_name" content="Imprime que Resolve">
   <meta property="og:url" content="https://hiagodrigo.github.io/imprime-que-resolve/">
   <meta property="og:title" content="Imprime que Resolve | Impressão 3D em Brasília">
-  <meta property="og:description" content="Tem uma peça que ninguém resolve? A gente modela e imprime em 3D. Orçamento na hora, pronto em 2 dias úteis.">
-  <meta property="og:image" content="https://hiagodrigo.github.io/imprime-que-resolve/assets/og.png">
+  <meta property="og:description" content="A Lily ganhou um busto impresso em 3D a partir de uma foto. A gente modela e imprime a sua ideia em 3D, em Brasília. Orçamento na hora.">
+  <meta property="og:image" content="https://hiagodrigo.github.io/imprime-que-resolve/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Imprime que Resolve: orçamento na hora, pronto em 2 dias úteis">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://hiagodrigo.github.io/imprime-que-resolve/assets/og.png">
 
-  <link rel="stylesheet" href="css/estilo.css">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Imprime que Resolve",
-    "description": "Impressão 3D em Brasília: peças sob medida, brindes, miniaturas, topos de bolo e quadros de pet.",
-    "areaServed": "Brasília, DF e Entorno",
-    "telephone": "+55 61 99408-5062",
-    "sameAs": ["https://instagram.com/ImprimeQueResolve"],
-    "priceRange": "R$ 20+"
-  }
-  </script>
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css?v=20261203">
+  <link rel="stylesheet" href="css/pagina.css?v=20261203">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="topo">
-    <a class="marca" href="#topo">
-      <img src="assets/cubo.svg" alt="" width="30" height="34">
+  <div class="fundo-site" aria-hidden="true">
+    <div class="grade"></div>
+    <div class="luz"></div>
+  </div>
+
+  <header class="barra" id="barra">
+    <a class="barra__marca" href="#sonho" aria-label="Imprime que Resolve, início">
+      <img src="assets/cubo.svg" alt="" width="24" height="27">
       <span>Imprime que Resolve</span>
     </a>
-    <nav class="menu" aria-label="Seções">
-      <a href="#resolve">O que resolve</a>
+
+    <nav class="barra__menu" aria-label="Capítulos">
+      <a href="#sonho">O sonho</a>
+      <a href="#historia">A história</a>
+      <a href="#pecas">As peças</a>
       <a href="#orcamento">Orçamento</a>
-      <a href="#como">Como funciona</a>
-      <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="botao botao-whats botao-compacto" data-whats href="#">WhatsApp</a>
+
+    <div class="barra__acoes">
+      <a class="barra__telefone" href="tel:+5561994085062">(61) 99408-5062</a>
+      <a class="barra__insta" href="https://instagram.com/ImprimeQueResolve" target="_blank" rel="noopener" aria-label="Instagram @ImprimeQueResolve">Instagram</a>
+      <a class="botao botao--pequeno" data-whats href="#">WhatsApp</a>
+    </div>
+    <span class="barra__progresso" aria-hidden="true"></span>
   </header>
 
   <main id="conteudo">
 
-    <section class="hero" id="topo">
-      <p class="selo">Impressão 3D em Brasília</p>
-      <h1>Tem uma peça que ninguém resolve?</h1>
-      <p class="lead">Pode ser a que quebrou e não tem reposição, ou o presente que você não acha em lugar nenhum. A gente modela e imprime em 3D, aqui em Brasília.</p>
-      <p class="lead-forte">Orçamento na hora. Pronto em 2 dias úteis.</p>
-      <div class="acoes">
-        <a class="botao" href="#orcamento">Contar o que eu preciso</a>
-        <a class="botao botao-fantasma" data-whats href="#">Falar no WhatsApp</a>
-      </div>
-      <ul class="selos">
-        <li>Atendemos Brasília e o Entorno</li>
-        <li>Enviamos para todo o Brasil</li>
-      </ul>
-    </section>
+    <!-- 1. ABERTURA -->
+    <section class="abertura" id="sonho" aria-labelledby="titulo-sonho">
+      <div class="abertura__palco">
 
-    <section class="secao" id="resolve">
-      <h2>O que a gente resolve</h2>
-      <p class="secao-intro">Você não precisa entender de impressão 3D. Conta o problema e a gente cuida do arquivo, do material e do prazo.</p>
+        <div class="abertura__texto">
+          <p class="selo">Impressão 3D em Brasília</p>
+          <h1 class="abertura__titulo" id="titulo-sonho">
+            Tudo começa<br>no <em>sonho</em>.
+          </h1>
+          <p class="abertura__sub">A Lily está viva e ganhou um busto impresso em 3D
+            a partir de uma foto. A gente dá forma ao que você imagina, de uma homenagem
+            a uma peça que resolve um problema.</p>
 
-      <div class="grade">
-        <article class="cartao">
-          <h3>Quebrou e não tem reposição</h3>
-          <p>Suporte, engrenagem, capa, encaixe. Manda uma foto e as medidas que a gente modela.</p>
-        </article>
-        <article class="cartao">
-          <h3>Precisa de brinde com a sua marca</h3>
-          <p>Chaveiro, porta-canetas, peça de evento. Nome e logo definidos antes de imprimir, com valor por unidade menor conforme a quantidade.</p>
-        </article>
-        <article class="cartao">
-          <h3>Quer um presente que ninguém tem</h3>
-          <p>Miniatura, quadro do seu pet em relevo, topo de bolo com o tema da festa.</p>
-        </article>
-        <article class="cartao">
-          <h3>Sua empresa precisa de protótipo ou lote pequeno</h3>
-          <p>Peça funcional, maquete, lote de brinde. Prazo e valor combinados antes de começar.</p>
-        </article>
-      </div>
-    </section>
+          <div class="acoes">
+            <a class="botao" href="#orcamento">Quero a minha peça</a>
+            <a class="link-seta" href="#historia">Ver a história da Lily</a>
+          </div>
 
-    <section class="secao secao-orcamento" id="orcamento">
-      <h2>Quanto custa a sua peça?</h2>
-      <p class="secao-intro">O cálculo é feito no seu navegador. Nenhum arquivo sai do seu aparelho.</p>
-
-      <form class="orcador" id="form-orcamento" novalidate>
-        <div class="abas" role="tablist" aria-label="Como você quer orçar">
-          <button type="button" role="tab" id="aba-arquivo" aria-controls="painel-arquivo" aria-selected="true" data-modo="arquivo">Tenho o arquivo 3D</button>
-          <button type="button" role="tab" id="aba-medidas" aria-controls="painel-medidas" aria-selected="false" tabindex="-1" data-modo="medidas">Tenho as medidas</button>
-          <button type="button" role="tab" id="aba-ideia" aria-controls="painel-ideia" aria-selected="false" tabindex="-1" data-modo="ideia">Só a ideia</button>
+          <ul class="selos">
+            <li>Orçamento na hora</li>
+            <li>Pronto em 2 dias úteis</li>
+            <li>Brasília e Entorno</li>
+          </ul>
         </div>
 
-        <div id="painel-arquivo" role="tabpanel" aria-labelledby="aba-arquivo" class="painel">
-          <label class="solta-arquivo" id="solta-arquivo" for="arquivo">
-            <input type="file" id="arquivo" accept=".stl,.3mf,.obj" hidden>
-            <span class="solta-icone" aria-hidden="true">STL · 3MF · OBJ</span>
-            <span class="solta-titulo">Arraste o arquivo aqui ou clique para escolher</span>
-            <span class="solta-ajuda">Até 100 MB. O arquivo fica no seu aparelho.</span>
-          </label>
-          <p class="arquivo-escolhido" id="arquivo-escolhido" hidden></p>
+        <figure class="abertura__peca">
+          <div class="peca-quadro">
+            <div class="peca-quadro__foto">
+              <img src="assets/img/lily-referencia.webp" width="776" height="1034"
+                   alt="Foto da Lily, referência para o busto impresso em 3D"
+                   fetchpriority="high" decoding="async">
+            </div>
+            <figcaption>
+              <span>Lily</span>
+              <span class="mono">referência</span>
+            </figcaption>
+          </div>
+          <span class="etiqueta-tecnica" aria-hidden="true">
+            <span class="mono">peça única</span>
+            <span>feita para você</span>
+          </span>
+        </figure>
+
+        <div class="abertura__rodape mono" aria-hidden="true">
+          <span>Brasília, DF</span>
+          <span>PETG · PLA</span>
+          <span>STL · 3MF · OBJ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. A HISTÓRIA DA LILY -->
+    <section class="historia" id="historia" aria-labelledby="titulo-historia">
+      <div class="wrap historia__grade">
+        <div class="historia__texto">
+          <p class="mono historia__rotulo">A Lily, do começo ao fim</p>
+          <h2 class="titulo-capitulo" id="titulo-historia">
+            Uma foto da Lily.<br>Uma <em>homenagem</em> na parede.
+          </h2>
+
+          <p class="historia__corpo">A Lily faz parte da família todo dia. A partir de uma
+            foto, a gente modelou o busto e colocou na parede, à vista. O mesmo cuidado
+            vale para quem você quer ter por perto.</p>
+
+          <ol class="passos" data-passos>
+            <li>
+              <button type="button" data-ir="0" aria-current="step">
+                <span class="mono">01</span>
+                <span class="passo__texto">
+                  <strong>Referência</strong>
+                  <span>A foto que deu início a tudo.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-ir="1">
+                <span class="mono">02</span>
+                <span class="passo__texto">
+                  <strong>Montagem</strong>
+                  <span>O busto ganha forma no computador.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-ir="2">
+                <span class="mono">03</span>
+                <span class="passo__texto">
+                  <strong>Pronta</strong>
+                  <span>Impressa e montada no porta-retrato.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-ir="3">
+                <span class="mono">04</span>
+                <span class="passo__texto">
+                  <strong>Entregue</strong>
+                  <span>De volta para casa, para ficar à vista.</span>
+                </span>
+              </button>
+            </li>
+          </ol>
         </div>
 
-        <div id="painel-medidas" role="tabpanel" aria-labelledby="aba-medidas" class="painel" hidden>
-          <p class="ajuda">Informe o tamanho aproximado da peça, em centímetros.</p>
-          <div class="campo-linha">
-            <label>Comprimento <input type="number" id="med-x" min="0.5" max="100" step="0.1" inputmode="decimal" placeholder="8"></label>
-            <label>Largura <input type="number" id="med-y" min="0.5" max="100" step="0.1" inputmode="decimal" placeholder="5"></label>
-            <label>Altura <input type="number" id="med-z" min="0.5" max="100" step="0.1" inputmode="decimal" placeholder="6"></label>
+        <div class="banner" data-banner role="group" aria-roledescription="carrossel"
+             aria-label="A Lily em quatro etapas">
+          <div class="banner__palco">
+            <figure class="banner__slide ativo" data-slide aria-hidden="false">
+              <img src="assets/img/lily-referencia.webp" width="776" height="1034"
+                   alt="Lily em uma foto, antes da modelagem" fetchpriority="high" decoding="async">
+            </figure>
+            <figure class="banner__slide" data-slide aria-hidden="true">
+              <img src="assets/img/lily-montagem.webp" width="776" height="1034"
+                   alt="Montagem do busto da Lily no computador" loading="lazy" decoding="async">
+            </figure>
+            <figure class="banner__slide" data-slide aria-hidden="true">
+              <img src="assets/img/lily-pronta.webp" width="776" height="1034"
+                   alt="Busto da Lily impresso em 3D, dentro do porta-retrato" loading="lazy" decoding="async">
+            </figure>
+            <figure class="banner__slide" data-slide aria-hidden="true">
+              <img src="assets/img/lily-entregue.webp" width="776" height="1034"
+                   alt="Busto da Lily entregue, na parede da casa" loading="lazy" decoding="async">
+            </figure>
+
+            <div class="banner__veu" aria-hidden="true"></div>
+            <p class="banner__etapa">
+              <span class="mono" data-contador>01 / 04</span>
+              <strong data-etapa>Referência</strong>
+            </p>
+          </div>
+
+          <div class="banner__rodape">
+            <div class="banner__progresso" aria-hidden="true"><span data-progresso></span></div>
+            <p class="banner__nota mono">Troca sozinho</p>
+            <button type="button" class="banner__pausa mono" data-pausa
+                    aria-label="Pausar a troca automática">Pausar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AS PEÇAS -->
+    <section class="trilha" id="pecas" aria-labelledby="titulo-pecas">
+      <div class="wrap trilha__palco">
+        <header class="trilha__cabeca">
+          <div>
+            <p class="mono trilha__rotulo">As peças</p>
+            <h2 class="titulo-capitulo" id="titulo-pecas">Muito além da Lily.</h2>
+          </div>
+          <p class="trilha__intro">Tem peça que resolve um problema, peça que guarda
+            uma lembrança e peça que deixa o dia mais bonito. Todas feitas sob medida.
+            <a class="link-seta trilha__insta" href="https://instagram.com/ImprimeQueResolve" target="_blank" rel="noopener">Veja mais no Instagram</a></p>
+        </header>
+
+        <div class="trilha__grade">
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/cacau.webp" width="776" height="1034" alt="Busto da Cacau impresso em 3D, dentro de um porta-retrato" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Cacau</strong><span class="mono">Pet</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/pokemon.webp" width="776" height="1034" alt="Chaveiros de personagens impressos em 3D" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Chaveiros</strong><span class="mono">Presente</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/pacheco.webp" width="776" height="1034" alt="Chaveiro com a marca Pacheco Fit" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Pacheco Fit</strong><span class="mono">Empresa</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/urso.webp" width="776" height="1034" alt="Urso impresso em 3D" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Urso</strong><span class="mono">Presente</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/celular.webp" width="776" height="1034" alt="Suporte de celular articulado impresso em 3D" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Suporte de celular</strong><span class="mono">Função</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/miofascial.webp" width="776" height="1034" alt="Ferramenta de liberação miofascial impressa em 3D" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Liberação miofascial</strong><span class="mono">Função</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/placa.webp" width="776" height="1034" alt="Placa de profissão impressa em 3D" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Placa de profissão</strong><span class="mono">Empresa</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/producao.webp" width="776" height="1034" alt="Ursos impressos em lote" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Ursos em lote</strong><span class="mono">Produção</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/litofane.webp" width="776" height="1034" alt="Litofane impresso em 3D" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Litofane</strong><span class="mono">Presente</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/wallart.webp" width="776" height="1034" alt="Peça de parede impressa em 3D" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Wall art</strong><span class="mono">Decoração</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/presepio.webp" width="776" height="1034" alt="Presépio impresso em 3D" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Presépio</strong><span class="mono">Sazonal</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/natal.webp" width="1379" height="1034" alt="Peça de Natal impressa em 3D" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Feliz Natal</strong><span class="mono">Sazonal</span></figcaption>
+          </figure>
+          <figure class="peca-card">
+            <div class="peca-card__foto"><img src="assets/img/frase.webp" width="776" height="1034" alt="Frase motivacional impressa em 3D" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Frase motivacional</strong><span class="mono">Decoração</span></figcaption>
+          </figure>
+          <a class="peca-card peca-card--cta" data-whats href="#">
+            <span class="mono">A sua ideia</span>
+            <strong>Manda no WhatsApp</strong>
+            <span class="link-seta">Conversar agora</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ORÇAMENTO + DÚVIDAS -->
+    <section class="orcamento-secao" id="orcamento" aria-labelledby="titulo-orcamento">
+      <div class="wrap orcamento-grid">
+        <div class="orcamento__lado">
+          <div class="orcamento__fixo">
+            <p class="mono">Orçamento na hora</p>
+            <h2 class="titulo-capitulo" id="titulo-orcamento">Quanto custa<br>a sua peça?</h2>
+            <p class="orcamento__intro">Manda o arquivo, as medidas ou só a ideia.
+              O cálculo roda no seu navegador e o valor aparece antes de qualquer cadastro.</p>
+
+            <ol class="passos-curtos">
+              <li><span>1</span> Envie o arquivo ou as medidas.</li>
+              <li><span>2</span> Veja a faixa de preço.</li>
+              <li><span>3</span> Confirme no WhatsApp.</li>
+            </ol>
+
+            <ul class="promessas">
+              <li>Pedido mínimo de R$ 20.</li>
+              <li>Pronto em 2 dias úteis depois da confirmação.</li>
+              <li>Retirada em Brasília e Entorno. Envio para todo o Brasil.</li>
+              <li>Nenhum arquivo sai do seu aparelho.</li>
+            </ul>
           </div>
         </div>
 
-        <div id="painel-ideia" role="tabpanel" aria-labelledby="aba-ideia" class="painel" hidden>
-          <p class="ajuda">Conte o que você precisa, o tamanho aproximado e para quando. A gente responde com valor e prazo no WhatsApp.</p>
-          <label class="campo-largo">O que você precisa?
-            <textarea id="ideia-texto" rows="3" placeholder="Ex: topo de bolo com o nome Helena, tema jardim, para o dia 12."></textarea>
-          </label>
+        <div class="orcamento__formulario">
+          <form class="orcador" id="form-orcamento" novalidate>
+            <div class="abas" role="tablist" aria-label="Como você quer orçar">
+              <button type="button" role="tab" id="aba-arquivo" aria-controls="painel-arquivo" aria-selected="true" data-modo="arquivo">Tenho o arquivo 3D</button>
+              <button type="button" role="tab" id="aba-medidas" aria-controls="painel-medidas" aria-selected="false" tabindex="-1" data-modo="medidas">Tenho as medidas</button>
+              <button type="button" role="tab" id="aba-ideia" aria-controls="painel-ideia" aria-selected="false" tabindex="-1" data-modo="ideia">Só a ideia</button>
+            </div>
+
+            <div id="painel-arquivo" role="tabpanel" aria-labelledby="aba-arquivo" class="painel">
+              <label class="solta-arquivo" id="solta-arquivo" for="arquivo">
+                <input type="file" id="arquivo" accept=".stl,.3mf,.obj" hidden>
+                <span class="solta-icone" aria-hidden="true">STL · 3MF · OBJ</span>
+                <span class="solta-titulo">Arraste o arquivo aqui ou clique para escolher</span>
+                <span class="solta-ajuda">Até 100 MB. O arquivo fica no seu aparelho.</span>
+              </label>
+              <p class="arquivo-escolhido" id="arquivo-escolhido" hidden></p>
+            </div>
+
+            <div id="painel-medidas" role="tabpanel" aria-labelledby="aba-medidas" class="painel" hidden>
+              <p class="ajuda">Informe o tamanho aproximado da peça, em centímetros.</p>
+              <div class="campo-linha">
+                <label>Comprimento <input type="number" id="med-x" min="0.5" max="100" step="0.1" inputmode="decimal" placeholder="8"></label>
+                <label>Largura <input type="number" id="med-y" min="0.5" max="100" step="0.1" inputmode="decimal" placeholder="5"></label>
+                <label>Altura <input type="number" id="med-z" min="0.5" max="100" step="0.1" inputmode="decimal" placeholder="6"></label>
+              </div>
+            </div>
+
+            <div id="painel-ideia" role="tabpanel" aria-labelledby="aba-ideia" class="painel" hidden>
+              <p class="ajuda">Conte o que você precisa, o tamanho aproximado e para quando. A gente responde com valor e prazo no WhatsApp.</p>
+              <label class="campo-largo">O que você precisa?
+                <textarea id="ideia-texto" rows="3" placeholder="Ex: topo de bolo com o nome Helena, tema jardim, para o dia 12."></textarea>
+              </label>
+            </div>
+
+            <p class="aviso" id="aviso" role="status"></p>
+
+            <div class="bloco-opcoes" id="bloco-opcoes">
+              <fieldset class="materiais">
+                <legend>Onde a peça vai ficar?</legend>
+                <label class="material" data-material="petg">
+                  <input type="radio" name="material" value="petg" checked>
+                  <span class="material-nome">Sol, calor, esforço ou área externa</span>
+                  <span class="material-desc">PETG. Suporte, peça de máquina, item de varanda ou de carro.</span>
+                </label>
+                <label class="material" data-material="pla">
+                  <input type="radio" name="material" value="pla">
+                  <span class="material-nome">Dentro de casa, decoração e detalhe fino</span>
+                  <span class="material-desc">PLA. Miniatura, topo de bolo, maquete, peça de estante.</span>
+                </label>
+              </fieldset>
+
+              <div class="campo-quantidade">
+                <span class="rotulo">Quantidade</span>
+                <div class="passo">
+                  <button type="button" id="menos" aria-label="Diminuir quantidade">−</button>
+                  <input type="number" id="quantidade" value="1" min="1" max="999" inputmode="numeric" aria-label="Quantidade">
+                  <button type="button" id="mais" aria-label="Aumentar quantidade">+</button>
+                </div>
+              </div>
+
+              <details class="avancado">
+                <summary>Ajustes finos</summary>
+                <div class="campo-linha">
+                  <label>Nível de detalhe
+                    <select id="camada">
+                      <option value="0.28">Rápido</option>
+                      <option value="0.2" selected>Padrão</option>
+                      <option value="0.12">Máximo detalhe</option>
+                    </select>
+                  </label>
+                  <label>Resistência
+                    <select id="preenchimento">
+                      <option value="15">Leve</option>
+                      <option value="20" selected>Normal</option>
+                      <option value="40">Reforçada</option>
+                      <option value="60">Extra reforçada</option>
+                    </select>
+                  </label>
+                </div>
+              </details>
+            </div>
+
+            <div class="acao-calcular">
+              <button type="submit" class="botao botao-largo" id="calcular">Calcular</button>
+              <p class="ajuda" id="ajuda-calcular">O valor final é confirmado no WhatsApp.</p>
+            </div>
+          </form>
+
+          <section class="resultado" id="resultado" aria-live="polite" hidden>
+            <p class="resultado-rotulo">A partir de</p>
+            <p class="resultado-preco" id="resultado-preco">R$ 0</p>
+            <p class="resultado-nota" id="resultado-nota">Valor final confirmado no WhatsApp, depois de ver o arquivo.</p>
+            <dl class="resultado-dados" id="resultado-dados"></dl>
+            <p class="resultado-prazo" id="resultado-prazo">Pronto em 2 dias úteis a partir da confirmação.</p>
+            <a class="botao botao-whats botao-largo" id="resultado-whats" data-whats href="#">Confirmar no WhatsApp</a>
+            <button type="button" class="link-recalcular" id="recalcular">Recalcular</button>
+          </section>
+        </div>
+      </div>
+
+      <div class="wrap duvidas" id="duvidas">
+        <div class="duvidas__cabeca">
+          <p class="mono">Antes de mandar</p>
+          <h2 class="titulo-capitulo">O que costumam perguntar.</h2>
         </div>
 
-        <p class="aviso" id="aviso" role="status"></p>
-
-        <div class="bloco-opcoes" id="bloco-opcoes">
-          <fieldset class="materiais">
-            <legend>Onde a peça vai ficar?</legend>
-            <label class="material" data-material="petg">
-              <input type="radio" name="material" value="petg" checked>
-              <span class="material-nome">Sol, calor, esforço ou área externa</span>
-              <span class="material-desc">PETG. Suporte, peça de máquina, item de varanda ou de carro.</span>
-            </label>
-            <label class="material" data-material="pla">
-              <input type="radio" name="material" value="pla">
-              <span class="material-nome">Dentro de casa, decoração e detalhe fino</span>
-              <span class="material-desc">PLA. Miniatura, topo de bolo, maquete, peça de estante.</span>
-            </label>
-          </fieldset>
-
-          <div class="campo-quantidade">
-            <span class="rotulo">Quantidade</span>
-            <div class="passo">
-              <button type="button" id="menos" aria-label="Diminuir quantidade">−</button>
-              <input type="number" id="quantidade" value="1" min="1" max="999" inputmode="numeric" aria-label="Quantidade">
-              <button type="button" id="mais" aria-label="Aumentar quantidade">+</button>
-            </div>
-          </div>
-
-          <details class="avancado">
-            <summary>Ajustes avançados</summary>
-            <div class="campo-linha">
-              <label>Altura da camada
-                <select id="camada">
-                  <option value="0.28">0,28 mm (mais rápida)</option>
-                  <option value="0.2" selected>0,20 mm (padrão)</option>
-                  <option value="0.12">0,12 mm (mais detalhe)</option>
-                </select>
-              </label>
-              <label>Preenchimento
-                <select id="preenchimento">
-                  <option value="15">15%</option>
-                  <option value="20" selected>20%</option>
-                  <option value="40">40%</option>
-                  <option value="60">60%</option>
-                </select>
-              </label>
-            </div>
+        <div class="faq">
+          <details>
+            <summary>Preciso saber modelagem?</summary>
+            <p>Não precisa. Manda uma foto, um desenho ou as medidas da peça. Se já tiver o arquivo, melhor ainda.</p>
+          </details>
+          <details>
+            <summary>Por que aparece "a partir de"?</summary>
+            <p>Porque o valor muda com o tamanho, o material e o acabamento. A gente confirma no WhatsApp antes de começar.</p>
+          </details>
+          <details>
+            <summary>Qual é o prazo?</summary>
+            <p>2 dias úteis para a maioria das peças, contando depois da confirmação. Peça grande ou lote leva mais, e o prazo é fechado antes.</p>
+          </details>
+          <details>
+            <summary>Vocês entregam?</summary>
+            <p>Retirada em Brasília e Entorno, ou envio para todo o Brasil. O frete depende do tamanho e do destino, então é calculado no WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Quais arquivos vocês aceitam?</summary>
+            <p>STL, 3MF e OBJ. Sem arquivo, dá para modelar a partir de fotos ou medidas, e a modelagem entra no orçamento.</p>
+          </details>
+          <details>
+            <summary>Qual a diferença entre PLA e PETG?</summary>
+            <p>PLA é mais rígido e mostra melhor o detalhe, mas amolece com calor. PETG aguenta sol, calor e esforço, então é o que usamos em suporte, peça de máquina e item de área externa.</p>
+          </details>
+          <details>
+            <summary>Como pago?</summary>
+            <p>Combinamos no WhatsApp. A produção começa depois da confirmação.</p>
           </details>
         </div>
-
-        <div class="acao-calcular">
-          <button type="submit" class="botao botao-largo" id="calcular">Calcular</button>
-          <p class="ajuda" id="ajuda-calcular">O valor final é confirmado no WhatsApp.</p>
-        </div>
-      </form>
-
-      <section class="resultado" id="resultado" aria-live="polite" hidden>
-        <p class="resultado-rotulo">A partir de</p>
-        <p class="resultado-preco" id="resultado-preco">R$ 0</p>
-        <p class="resultado-nota" id="resultado-nota">Valor final confirmado no WhatsApp, depois de ver o arquivo.</p>
-        <dl class="resultado-dados" id="resultado-dados"></dl>
-        <p class="resultado-prazo" id="resultado-prazo">Pronto em 2 dias úteis a partir da confirmação.</p>
-        <a class="botao botao-whats botao-largo" id="resultado-whats" data-whats href="#">Confirmar no WhatsApp</a>
-        <button type="button" class="link-recalcular" id="recalcular">Recalcular</button>
-      </section>
-    </section>
-
-    <section class="secao" id="como">
-      <h2>Como funciona</h2>
-      <ol class="passos">
-        <li>
-          <span class="passo-numero">1</span>
-          <h3>Envie o arquivo ou descreva a peça</h3>
-          <p>STL, 3MF ou OBJ. Sem arquivo, mande medidas, fotos ou um desenho.</p>
-        </li>
-        <li>
-          <span class="passo-numero">2</span>
-          <h3>Veja a faixa de preço</h3>
-          <p>O cálculo roda no seu navegador e leva em conta volume, material e tempo de impressão.</p>
-        </li>
-        <li>
-          <span class="passo-numero">3</span>
-          <h3>Confirme no WhatsApp</h3>
-          <p>A gente revisa o arquivo, fecha o valor e combina prazo, pagamento e entrega.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="secao" id="duvidas">
-      <h2>Dúvidas frequentes</h2>
-      <div class="faq">
-        <details>
-          <summary>Preciso saber modelagem?</summary>
-          <p>Não. Manda foto, desenho ou medidas. Se já tiver o arquivo, melhor ainda.</p>
-        </details>
-        <details>
-          <summary>Por que aparece "a partir de"?</summary>
-          <p>Porque o valor muda com o tamanho, o material e o acabamento. A gente confirma no WhatsApp antes de começar.</p>
-        </details>
-        <details>
-          <summary>Qual é o prazo?</summary>
-          <p>2 dias úteis para a maioria das peças, contando depois da confirmação. Peça grande ou lote leva mais, e o prazo é fechado antes.</p>
-        </details>
-        <details>
-          <summary>Qual o pedido mínimo?</summary>
-          <p>R$ 20 por pedido. Para empresa e lote, o valor por peça cai conforme a quantidade.</p>
-        </details>
-        <details>
-          <summary>Vocês entregam?</summary>
-          <p>Retirada em Brasília e Entorno, ou envio para todo o Brasil. O frete depende do tamanho e do destino, então é calculado no WhatsApp.</p>
-        </details>
-        <details>
-          <summary>Quais arquivos vocês aceitam?</summary>
-          <p>STL, 3MF e OBJ. Sem arquivo, dá para modelar a partir de fotos ou medidas, e a modelagem entra no orçamento.</p>
-        </details>
-        <details>
-          <summary>Qual a diferença entre PLA e PETG?</summary>
-          <p>PLA é mais rígido e mostra melhor o detalhe, mas amolece com calor. PETG aguenta sol, calor e esforço, então é o que usamos em suporte, peça de máquina e item de área externa.</p>
-        </details>
-        <details>
-          <summary>Vocês fazem impressão 3D?</summary>
-          <p>Fazemos. É o que permite resolver peça que não existe mais, brinde com a sua marca e presente personalizado.</p>
-        </details>
-        <details>
-          <summary>Como pago?</summary>
-          <p>Combinamos no WhatsApp. A produção começa depois da confirmação.</p>
-        </details>
       </div>
     </section>
+
+    <!-- 5. FECHO -->
+    <section class="fecho" id="fecho" aria-labelledby="titulo-fecho">
+      <div class="fecho__palco">
+        <img class="fecho__fundo" src="assets/img/lily-entregue.webp" width="776" height="1034"
+             alt="" loading="lazy" decoding="async" aria-hidden="true">
+        <div class="fecho__veu" aria-hidden="true"></div>
+
+        <div class="fecho__conteudo">
+          <p class="mono fecho__rotulo">Imprime que Resolve</p>
+          <h2 class="fecho__titulo" id="titulo-fecho">
+            A sua ideia também pode<br>sair do sonho e<br><em>virar realidade</em>.
+          </h2>
+          <p class="fecho__sub">Para homenagear alguém, guardar um momento, resolver
+            um problema, decorar a casa, presentear ou registrar a sua marca. Se cabe
+            na imaginação, a gente modela e imprime.</p>
+
+          <div class="fecho__acoes">
+            <a class="botao botao--grande" data-whats href="#">Falar no WhatsApp</a>
+            <a class="link-seta" href="#orcamento">Calcular o valor primeiro</a>
+          </div>
+        </div>
+
+        <footer class="fecho__rodape">
+          <div class="fecho__contato">
+            <a data-whats href="#">(61) 99408-5062</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://instagram.com/ImprimeQueResolve" target="_blank" rel="noopener">@ImprimeQueResolve</a>
+          </div>
+          <p>Brasília, DF e Entorno. Envio para todo o Brasil.</p>
+          <p class="fecho__nota">O site não guarda seus arquivos nem seus dados. O cálculo acontece no seu navegador.</p>
+        </footer>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="rodape">
-    <div class="rodape-marca">
-      <img src="assets/cubo.svg" alt="" width="26" height="29">
-      <strong>Imprime que Resolve</strong>
-    </div>
-    <p>Brasília, DF e Entorno. Envio para todo o Brasil.</p>
-    <p>
-      <a data-whats href="#">WhatsApp (61) 99408-5062</a>
-      <span class="separador">·</span>
-      <a href="https://instagram.com/ImprimeQueResolve" target="_blank" rel="noopener">@ImprimeQueResolve</a>
-    </p>
-    <p class="rodape-nota">O site não guarda seus arquivos nem seus dados. O orçamento segue para o WhatsApp quando você decide enviar.</p>
-  </footer>
-
   <a class="whats-flutuante" data-whats href="#" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 2.6 1 2.6.7 3.1.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.3Z"/></svg>
-    <span>WhatsApp</span>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 2.6 1 2.6.7 3.1.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.3Z"/></svg>
   </a>
 
   <noscript>
     <p class="sem-js">Para calcular o valor, ative o JavaScript ou fale direto no WhatsApp: (61) 99408-5062.</p>
   </noscript>
 
-  <script src="dados/dados.js"></script>
-  <script type="module" src="js/app.js"></script>
+  <script src="dados/dados.js?v=20261203"></script>
+  <script src="js/pagina.js?v=20261203"></script>
+  <script type="module" src="js/app.js?v=20261203"></script>
 </body>
 </html>
