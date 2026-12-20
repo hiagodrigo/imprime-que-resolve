@@ -116,6 +116,13 @@ p { margin: 0; }
 figure { margin: 0; }
 img { display: block; max-width: 100%; }
 
+.peca-quadro__foto img,
+.banner__slide img,
+.peca-card__foto img,
+.fecho__fundo {
+  translate: 0 var(--parallax-y, 0px);
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -1428,6 +1435,13 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+
+  .peca-quadro__foto img,
+  .banner__slide img,
+  .peca-card__foto img,
+  .fecho__fundo {
+    translate: none;
+  }
 
   .banner__slide img,
   .banner__slide:nth-child(even) img,

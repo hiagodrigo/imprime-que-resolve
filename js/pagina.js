@@ -11,6 +11,12 @@ const linksMenu = Array.from(document.querySelectorAll(".barra__menu a"));
 const secoes = linksMenu
   .map((link) => document.querySelector(link.getAttribute("href")))
   .filter(Boolean);
+const imagensParallax = Array.from(
+  document.querySelectorAll(
+    ".peca-quadro__foto img, .banner__slide img, .peca-card__foto img, .fecho__fundo",
+  ),
+);
+const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ---------------------------------------------------------------- banner -- */
 
@@ -114,6 +120,7 @@ let quadro = 0;
 
 function medir() {
   quadro = 0;
+  medirParallax();
 
   const y = window.scrollY || window.pageYOffset;
   barra.classList.toggle("barra--compacta", y > 24);
@@ -146,6 +153,38 @@ function pedirMedicao() {
   if (!quadro) quadro = window.requestAnimationFrame(medir);
 }
 
+function medirParallax() {
+  if (movimentoReduzido.matches) {
+    imagensParallax.forEach((imagem) =>
+      imagem.style.removeProperty("--parallax-y"),
+    );
+    return;
+  }
+
+  const alturaJanela = window.innerHeight;
+  const deslocamentos = imagensParallax.map((imagem) => {
+    const caixa = imagem.getBoundingClientRect();
+    const centro = caixa.top + caixa.height / 2;
+
+    return Math.max(
+      -12,
+      Math.min(12, (alturaJanela / 2 - centro) * 0.025),
+    );
+  });
+
+  imagensParallax.forEach((imagem, indice) => {
+    imagem.style.setProperty(
+      "--parallax-y",
+      `${deslocamentos[indice].toFixed(2)}px`,
+    );
+  });
+}
+
 window.addEventListener("scroll", pedirMedicao, { passive: true });
 window.addEventListener("resize", pedirMedicao);
+if (typeof movimentoReduzido.addEventListener === "function") {
+  movimentoReduzido.addEventListener("change", pedirMedicao);
+} else {
+  movimentoReduzido.addListener(pedirMedicao);
+}
 medir();
