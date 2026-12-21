@@ -71,6 +71,12 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--barra-h) + 16px);
+  scroll-snap-type: y mandatory;
+}
+
+main > section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 body {
@@ -1287,6 +1293,51 @@ textarea {
   color: #04170c;
 }
 
+.voltar-topo {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 94;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 1px solid var(--linha-media);
+  border-radius: 50%;
+  background: #111214;
+  color: var(--sc-ink);
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  pointer-events: none;
+  cursor: pointer;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s,
+    background 0.2s ease;
+}
+
+.voltar-topo.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.voltar-topo:hover {
+  background: #1c1e20;
+  color: var(--sc-accent);
+}
+
+.voltar-topo:focus-visible {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 3px;
+}
+
 .pular {
   position: fixed;
   left: 12px;
@@ -1434,7 +1485,10 @@ textarea {
 /* ------------------------------------------------------ menos movimento -- */
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
 
   .peca-quadro__foto img,
   .banner__slide img,
@@ -1453,7 +1507,8 @@ textarea {
 
   .banner__slide { transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
   .banner__slide.ativo { transition: opacity 0.6s ease, visibility 0s linear 0s; }
-  .whats-flutuante { transition: none; }
+  .whats-flutuante,
+  .voltar-topo { transition: none; }
 }
 
 /* ----------------------------------------------------------------- print -- */
