@@ -215,20 +215,14 @@ medir();
 
 linksMenu.forEach((link) => {
   link.addEventListener("click", () => {
+    const mostrarAtalhos = link.getAttribute("href") !== "#sonho";
+
     linksMenu.forEach((outro) => {
       if (outro === link) outro.setAttribute("aria-current", "true");
       else outro.removeAttribute("aria-current");
     });
+
+    flutuante?.classList.toggle("visivel", mostrarAtalhos);
+    voltarTopo?.classList.toggle("visivel", mostrarAtalhos);
   });
 });
-
-const abertura = document.querySelector(".abertura");
-if (abertura && "IntersectionObserver" in window) {
-  const observadorAbertura = new IntersectionObserver(([entrada]) => {
-    const mostrar = !entrada.isIntersecting;
-    flutuante?.classList.toggle("visivel", mostrar);
-    voltarTopo?.classList.toggle("visivel", mostrar);
-  }, { rootMargin: "0px 0px -55% 0px" });
-
-  observadorAbertura.observe(abertura);
-}
